@@ -64,8 +64,8 @@ export default async function ProductsPage({
                   p.minPrice !== null && p.maxPrice !== null && p.minPrice !== p.maxPrice
                     ? `$${p.minPrice.toFixed(2)} - $${p.maxPrice.toFixed(2)}`
                     : p.minPrice !== null
-                    ? p.minPrice
-                    : undefined;
+                      ? p.minPrice
+                      : undefined;
                 return (
                   <Card
                     key={p.id}
@@ -74,6 +74,8 @@ export default async function ProductsPage({
                     imageSrc={p.imageUrl ?? "/shoes/shoe-1.jpg"}
                     price={price}
                     href={`/products/${p.id}`}
+                    showAddToCart={true}
+                    productId={p.id}
                   />
                 );
               })}
